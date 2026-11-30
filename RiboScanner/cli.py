@@ -373,6 +373,10 @@ def predict(args):
     print("=" * 80)
     print("{: ^80}".format("Predict"))
     print("-" * 80)
+
+    if args.adaptors and (('N' in args.adaptors[0]) or args.adaptors[0] in ('false','False','none','None')):
+        args.adaptors = False
+
     print_arguments("Model", args.model)
     print_arguments("Input", args.input)
     print_arguments("Column sequence in dataframe (if file is not FASTA)", args.column_sequence)

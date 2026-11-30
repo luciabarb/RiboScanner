@@ -175,7 +175,10 @@ def predict_from_dataframe(input_file, models, column_sequences, L_max, output_f
 
     #Make sure that the sequence is not longer than L_max
     metadata[f'length_{column_sequences}'] = metadata[column_sequences].apply(len)
-    metadata = metadata[metadata[f'length_{column_sequences}'] <= (L_max-len(adaptors[0])-len(adaptors[1]))]
+        
+    adapt_len = len(adaptors[0]) + len(adaptors[1]) if adaptors else 0
+    metadata = metadata[metadata[f'length_{column_sequences}'] <= (L_max - adapt_len)]
+
 
     #Get the sequences
     seqs = metadata[column_sequences].tolist()

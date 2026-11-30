@@ -17,9 +17,9 @@ params = {'legend.fontsize': 'x-large', 'axes.titlesize':'x-large',
 
 plt.rcParams.update(params)
 
-
-def predict_from_seq(models, seqs, L_max, padding='left', padding_value=0, batch_size=2000, 
-                        variance_models = False, adaptors=False, verbose=False):
+def predict_from_seq(models, seqs, L_max, padding='left', padding_value=0, batch_size=2000,
+                     variance_models=False, adaptors=False, verbose=False,
+                     padding_with_sequence=False):
     """
     This function will predict the output of a model(s) given a list of sequences.
     Args:
@@ -49,7 +49,8 @@ def predict_from_seq(models, seqs, L_max, padding='left', padding_value=0, batch
         pred_models = []
         if variance_models: var_models = []
         #Transform the sequences to one hot
-        onehot = getOneHot(batch, L_max, padding = padding, padding_value=padding_value, adaptors=adaptors)
+        onehot = getOneHot(batch, L_max, padding=padding, padding_value=padding_value,
+                           adaptors=adaptors, padding_with_sequence=padding_with_sequence)
         #Transform to tensor and to gpus if available
         onehot = torch.tensor(np.float32(onehot))
         onehot = onehot.permute(0,2,1)
@@ -225,10 +226,10 @@ def predict_from_dataframe(input_file, models, column_sequences, L_max, output_f
             predictions, variances = predict_from_seq(loaded_models_list, seqs, L_max, padding=padding, 
                                                     padding_value=padding_value, batch_size=batch_size, 
                                                     variance_models = store_variance, adaptors=adaptors,
-                                                    index_output=index_output)
+                                                    index_output=index_output, padding_with_sequence=padding_with_sequence)
         else: 
             predictions = predict_from_seq(loaded_models_list, seqs, L_max, padding=padding, padding_value=padding_value, 
-                                        batch_size=batch_size, variance_models = store_variance, adaptors=adaptors)
+                                        batch_size=batch_size, variance_models = store_variance, adaptors=adaptors, padding_with_sequence=padding_with_sequence)
 
     #Print the shape
     metadata[colum_pred_name] = predictions

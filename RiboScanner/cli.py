@@ -343,7 +343,9 @@ def predict_subparser(subparsers):
     
     other_args.add_argument('--padding_with_sequence', type = bool, default = False, help = 'If True, the padding will be with a random sequence, otherwise with a value'
                                                                                     ' provided in padding_value, value or random. Bool value, provide True or False (default: False)')
-
+    other_args.add_argument('--prediction_column', default='predictions_GFP', type=str,
+                        help='Name of the output column with the predictions (default: predictions_GFP)')
+                        
     other_args.add_argument(
         "-h",
         "--help",
@@ -454,6 +456,7 @@ def predict(args):
         model_type=args.model_type,
         split_on_variable=args.split_on_variable,
         measurement_column=args.measurement_column,
+        colum_pred_name=args.prediction_column,
         verbose = args.verbose,
         noderer_aug_col=args.noderer_aug_col,
         noderer_positions=args.noderer_positions,
